@@ -25,17 +25,22 @@
     <main>
       <router-view />
     </main>
+    
+    <!-- Desktop Sprite (shows when authenticated) -->
+    <DesktopSprite v-if="authStore.isAuthenticated && showSprite" />
   </div>
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from './stores/auth'
 import { setLocale } from './locales'
+import DesktopSprite from './components/sprite/DesktopSprite.vue'
 
 const { t, locale } = useI18n()
 const authStore = useAuthStore()
+const showSprite = ref(true)
 
 function switchLocale(lang) {
   setLocale(lang)
@@ -44,6 +49,13 @@ function switchLocale(lang) {
 onMounted(() => {
   if (authStore.accessToken) {
     authStore.fetchUser()
+  }
+  
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW registration failed:', err))
   }
 })
 </script>
