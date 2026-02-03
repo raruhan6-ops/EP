@@ -1,0 +1,519 @@
+EMOTION PARTICLES (情绪粒子) — COMBINED MASTER SPEC (SRS + TECH SPEC)
+Repository-ready TXT for GitHub Copilot Context
+Version: v4.0 (combined) | Date: 2026-02-03
+
+Sources (merged):
+- SRS v3.0 (synced 2026-02-02) + 2nd meeting notes
+- Project technical spec v1.0 (Copilot context)
+
+How to use:
+- Commit this file into your repo as: /docs/EMOTION_PARTICLES_MASTER_SPEC.txt
+- Keep this file updated whenever requirements change.
+
+================================================================================
+TABLE OF CONTENTS
+1. Introduction
+2. Overall Description
+3. Functional Requirements (FUN list) + MVP vs Extended
+4. AI Functional Modules (detailed)
+5. Key User Flows
+6. System Architecture & Tech Stack
+7. External Interfaces (Aliyun / OSS)
+8. API Contract (REST)
+9. Data Dictionary (Unified) + Naming Map
+10. Non-functional Requirements
+11. Acceptance Criteria (MVP Definition of Done)
+12. Testing Plan
+13. Milestones
+14. Repo Layout & Conventions
+15. Meeting Notes (2026-02-02)
+================================================================================
+
+1. INTRODUCTION
+---------------
+1.1 Purpose
+Define functional and non-functional requirements for Emotion Particles to guide design, development, and testing.
+
+1.2 Background
+Fast-paced life -> emotions ignored. Many apps are either too heavy (hard to sustain) or too shallow (no insight).
+Emotion Particles delivers:
+- Light logging (quick mood capture)
+- Deep insights (charts + reports)
+- Broad resonance (anonymous public visualization)
+
+1.3 Scope
+IN SCOPE (MVP):
+- Account system: register/login/profile
+- Desktop emotion sprite (PWA + Canvas) with one-click mood logging
+- Emotion diary (text + optional images), tags, drafts, history
+- Personal analytics dashboard (trend/distribution/heatmap)
+- AI enhancement: emotion analysis for diary text (Aliyun API) + suggestions + basic reports
+- Public emotion universe: anonymized aggregates + treehole posts + likes (comments optional)
+- Admin/demo tools (optional)
+
+OUT OF SCOPE (MVP):
+- Payments/subscriptions
+- Geo-based social matching
+- Professional medical/therapy diagnosis
+
+2. OVERALL DESCRIPTION
+----------------------
+2.1 Core concept
+“Light Logging, Deep Insights, Broad Resonance.”
+Modules:
+- Desktop Sprite
+- Emotion Diary
+- Emotion Analytics Dashboard
+- Public Emotion Universe + Treehole
+- Intelligent Service (rules -> AI-enhanced)
+
+2.2 Target users
+20–30 year-old students/young professionals.
+Needs: quick logging, visual insight, anonymous resonance.
+
+2.3 Environment
+Frontend: Vue 3 (+ Element Plus optional), Canvas, ECharts
+Backend: JDK 17 + Spring Boot, MyBatis-Plus
+DB: MySQL 8.0
+AI enhancement: Aliyun Sentiment Analysis API
+Browsers: Chrome/Edge 80+, Safari 13+
+
+2.4 Constraints
+16-week semester; 10-person team; privacy compliance (PIPL).
+AI must degrade gracefully if unavailable.
+
+3. FUNCTIONAL REQUIREMENTS (FUN IDs) + MVP/EXTENSION
+----------------------------------------------------
+Priority: HIGH = must-have for demo; MED = important; LOW/EXT = optional.
+
+3.1 Auth & Basics
+- FUN-101 PWA install guide (HIGH)
+- FUN-102 Register (student ID/email validation) (HIGH)
+- FUN-103 Login (JWT) (HIGH)
+- FUN-104 Token auto refresh (dual-token) (HIGH)
+Tech notes:
+- Passwords must be bcrypt; secrets must NOT be committed.
+
+3.2 Desktop Sprite
+- FUN-201 Canvas sprite rendering (HIGH)
+- FUN-202 One-click mood logging (HIGH)
+- FUN-203 Drag & drop sprite position (MED)
+- FUN-204 Sprite state sync to latest mood (MED)
+FUN-202 flow:
+Click sprite -> mood popup -> select mood -> save (timestamp+tag) -> sprite face updates -> feedback animation.
+Offline: cache locally, sync later (can be simplified in MVP).
+
+3.3 Emotion Diary
+- FUN-301 Rich diary editor (text + images) (HIGH)
+- FUN-302 Manual emotion tag selection (HIGH)
+- FUN-303 Keyword hint (LOW)
+- FUN-304 Draft autosave/restore (MED)
+- FUN-305 History timeline (HIGH)
+
+3.4 Visualization (Personal Dashboard)
+- FUN-401 Emotion trend line chart (HIGH)
+- FUN-402 Calendar heatmap (HIGH)
+- FUN-403 Distribution pie (MED)
+
+3.5 Public Emotion Universe + Treehole
+- FUN-501 Emotion particle flow (HIGH)
+- FUN-502 Group distribution view (MED)
+- FUN-503 Treehole post (HIGH; content filtering/moderation)
+- FUN-504 Like (MED; anti-duplicate)
+- FUN-505 Hot posts (LOW)
+- FUN-506 Comments (LOW/EXT)
+
+3.6 Personal & System
+- FUN-601 Profile manage (MED)
+- FUN-602 Export diary data as JSON (LOW)
+- FUN-603 Settings (LOW)
+- FUN-604 Usage stats (LOW)
+
+3.7 Cross-cutting MVP features (from tech spec)
+- Trigger AI analysis on diary save (sync or async).
+- Provide AI comfort/suggestions.
+- Provide report generation (daily/weekly/keyword).
+
+4. AI FUNCTIONAL MODULES (DETAILED)
+-----------------------------------
+This section is the “innovation core”: algorithm novelty via AI emotion analysis + AI reports.
+
+4.1 AI-ANA: Intelligent Emotion Analysis Module
+Goal: Convert diary text into structured emotion outputs powering charts, reports, and public aggregates.
+Inputs:
+- diary.id, user.id, diary.content (private), optional manual tags, created_at
+Core functions:
+- AI-ANA-001 Analyze diary text using Aliyun sentiment/emotion API
+- AI-ANA-002 Persist results: emotion_label, score, confidence, keywords
+- AI-ANA-003 Failure handling: status=FAILED, retry, fallback label=UNKNOWN
+- AI-ANA-004 Versioning: store provider/version fields for reproducibility
+Outputs:
+- diary_emotion_result row + analytics updates
+Rules:
+- NEVER store diary text in AI logs or public tables
+- If provider unavailable: mark FAILED and allow manual retry
+
+4.2 AI-SUG: Intelligent Suggestion & Comfort Module
+Goal: Provide supportive micro-content + actionable suggestions (non-medical).
+Inputs:
+- emotion label/score, diary metadata (time, tags), optional user preferences
+Core functions:
+- AI-SUG-001 Comfort message (short supportive, avoid medical claims)
+- AI-SUG-002 1–3 actionable suggestions (breathing, walk, journaling prompts, etc.)
+- AI-SUG-003 Feedback capture: helpful/not helpful
+Implementation modes:
+- MVP: Template/rule-based suggestions mapped to emotion_tag
+- Enhanced: LLM-based generation with safety filters
+
+4.3 AI-REP: Emotion Analysis Report Generation Module
+Goal: Turn analysis + aggregates into readable reports + structured report data.
+Inputs:
+- time range, diary analysis results, keyword summaries, user profile settings
+
+Sub-functions (required):
+A) Date-based reports
+- AI-REP-101 Daily report (by date): dominant emotion, keywords, reflection prompt, suggestion
+- AI-REP-102 Weekly report (by period): trend narrative, highs/lows, top emotions, suggestions
+B) Keyword/step-based outputs
+- AI-REP-201 Keyword statistics: top keywords per period + related emotions
+- AI-REP-202 Keyword-based report: choose keyword -> related entries list + aggregated emotion distribution
+- AI-REP-203 Step-based pipeline:
+  Step A: keyword extraction summary (stored)
+  Step B: emotion distribution aggregates (stored)
+  Step C: report content rendering (templated/generated)
+
+Outputs:
+- emotion_report record with inputs_snapshot + report_content
+Notes:
+- MVP can be templated text; “AI novelty” still proven via emotion API + structured insights.
+
+4.4 AI-PUB: Anonymous Public Aggregation Module
+Goal: Provide data for public visualization while preserving privacy.
+Inputs:
+- completed diary analysis results or quick mood logs, user opt-in flag
+Core functions:
+- AI-PUB-001 Aggregate counts by time bucket (hour/day) + emotion_label
+- AI-PUB-002 Enforce anonymity threshold (k-anonymity): only show if count >= K
+- AI-PUB-003 Public endpoints return only aggregates (no user IDs, no text)
+Outputs:
+- public_emotion_stats / emotion_agg_bucket rows, API JSON for canvas visualization
+
+4.5 AI-GOV: AI Governance & Observability (support)
+Goal: reliability, audit, cost control, safe degradation.
+Functions:
+- AI-GOV-001 ai_call_logs: latency/status/http_code (no text)
+- AI-GOV-002 circuit breaker/fallback to UNKNOWN
+- AI-GOV-003 admin metrics dashboard (optional)
+
+5. KEY USER FLOWS
+-----------------
+5.1 Diary Save -> AI Analysis -> Suggestions
+1) User saves diary.
+2) Backend persists diary.
+3) Trigger analysis:
+   - Option A: synchronous; return analysis immediately.
+   - Option B (recommended): async job; return PENDING; frontend polls.
+4) Persist analysis results.
+5) Generate/store suggestions; show on diary detail.
+
+5.2 Public aggregation
+1) If user opted-in and analysis completes:
+2) Update aggregated buckets.
+3) Public endpoints return only aggregates.
+
+6. SYSTEM ARCHITECTURE & TECH STACK (RECOMMENDED)
+-------------------------------------------------
+Frontend:
+- Vue 3 + Vite, Pinia
+- ECharts for charts, Canvas for sprite + public particle flow
+Backend:
+- Java 17+, Spring Boot 3.x
+- Spring Web (REST), Spring Security (JWT)
+- MySQL 8.x, migrations via Flyway/Liquibase recommended
+AI:
+- Aliyun sentiment/emotion analysis API wrapper
+Observability:
+- structured logs + ai_call_logs
+
+7. EXTERNAL INTERFACES
+----------------------
+7.1 Aliyun sentiment/emotion API wrapper requirements
+- Config via env:
+  ALIYUN_ACCESS_KEY_ID, ALIYUN_ACCESS_KEY_SECRET, ALIYUN_REGION, ALIYUN_ENDPOINT
+- Must implement:
+  - timeouts (3–8s)
+  - retries (2 retries with backoff)
+  - circuit breaker/fallback
+- Store minimal output only (no diary text)
+
+7.2 Object storage (optional for images)
+- Aliyun OSS for diary images (or local in dev)
+
+8. API CONTRACT (REST)
+----------------------
+Auth: Bearer JWT unless stated public.
+
+8.1 Auth
+POST /api/auth/register
+POST /api/auth/login
+GET  /api/auth/me
+
+8.2 Diary
+POST   /api/diary
+GET    /api/diary?from=YYYY-MM-DD&to=YYYY-MM-DD
+GET    /api/diary/{id}
+PUT    /api/diary/{id}
+DELETE /api/diary/{id}
+
+8.3 Quick emotion logs (sprite)
+POST /api/emotion-logs
+GET  /api/emotion-logs?range=7d|30d
+
+8.4 AI analysis (Dev D owns)
+POST /api/diary/{id}/analyze
+GET  /api/diary/{id}/analysis
+
+8.5 Suggestions
+GET  /api/diary/{id}/suggestions
+POST /api/suggestions/{id}/feedback  (helpful: true/false)
+
+8.6 Personal analytics
+GET /api/analytics/emotion/trend?range=7d|30d|90d
+GET /api/analytics/emotion/distribution?range=7d|30d|90d
+GET /api/analytics/emotion/summary?period=week|month&date=YYYY-MM-DD
+
+8.7 Reports
+POST /api/reports/daily?date=YYYY-MM-DD
+POST /api/reports/weekly?endDate=YYYY-MM-DD
+POST /api/reports/keyword?keyword=...
+GET  /api/reports?type=daily|weekly|keyword&from=...&to=...
+
+8.8 Public (no auth)
+GET /api/public/emotion/stream?range=24h|7d
+GET /api/public/emotion/buckets?bucket=hour|day&range=7d
+
+9. DATA DICTIONARY (UNIFIED) + NAMING MAP
+-----------------------------------------
+Note: Standardize on the SRS naming (users/diaries/treeholes). Add AI tables from tech spec.
+
+9.1 users
+- id BIGINT PK
+- username VARCHAR(50) UNIQUE
+- email VARCHAR(100) UNIQUE
+- password VARCHAR(100) (bcrypt)
+- avatar_url VARCHAR(255) NULL
+- nickname VARCHAR(50) NULL
+- gender TINYINT NULL
+- birthday DATE NULL
+- bio VARCHAR(200) NULL
+- settings TEXT NULL (JSON)
+- role TINYINT (1 user / 2 admin)
+- status TINYINT (1 normal / 2 frozen / 3 deleted)
+- last_login_at DATETIME NULL
+- email_verified TINYINT
+- created_at DATETIME
+- updated_at DATETIME
+
+9.2 emotion_tags
+- id INT PK
+- name VARCHAR(20)
+- color VARCHAR(10)
+- emoji VARCHAR(5)
+- description VARCHAR(100) NULL
+- is_active TINYINT
+- sort_order INT
+
+9.3 diaries (both quick log + diary)
+- id BIGINT PK
+- user_id BIGINT
+- record_type TINYINT (1 quick log / 2 diary)
+- title VARCHAR(100) NULL
+- content TEXT NULL
+- emotion_tags TEXT (JSON: tag id array)
+- images TEXT NULL (JSON)
+- is_draft TINYINT
+- is_public TINYINT
+- mood_level TINYINT NULL
+- created_at DATETIME
+- updated_at DATETIME
+
+9.4 treeholes
+- id BIGINT PK
+- user_id BIGINT (stored but not displayed)
+- content TEXT
+- emotion_tags TEXT (JSON)
+- like_count INT
+- comment_count INT
+- is_anonymous TINYINT
+- status TINYINT (1 normal / 2 reviewing / 3 deleted)
+- created_at DATETIME
+- updated_at DATETIME
+
+9.5 treehole_interactions
+- id BIGINT PK
+- treehole_id BIGINT
+- user_id BIGINT
+- interaction_type TINYINT (1 like)
+- created_at DATETIME
+Index: (treehole_id, user_id)
+
+9.6 suggestion_templates
+- id BIGINT PK
+- emotion_tag_id INT
+- suggestion_type VARCHAR(32) (COMFORT/ACTION/REFLECTION)
+- title VARCHAR(100)
+- content TEXT
+- resource_url VARCHAR(255) NULL
+- priority INT
+- is_active TINYINT
+- created_at DATETIME
+
+9.7 user_suggestions
+- id BIGINT PK
+- user_id BIGINT
+- diary_id BIGINT NULL
+- template_id BIGINT NULL
+- suggestion_type VARCHAR(32)
+- content TEXT
+- source VARCHAR(32) (TEMPLATE/LLM/RULES)
+- is_read TINYINT
+- is_favorite TINYINT
+- feedback TINYINT NULL (1 helpful / 0 not helpful)
+- created_at DATETIME
+- read_at DATETIME NULL
+
+9.8 diary_emotion_result (AI output)
+- id BIGINT PK
+- diary_id BIGINT FK(diaries.id)
+- provider VARCHAR(32) DEFAULT 'ALIYUN'
+- provider_version VARCHAR(32) NULL
+- status VARCHAR(16) ('PENDING','SUCCESS','FAILED')
+- emotion_label VARCHAR(32) (HAPPY/SAD/ANGRY/ANXIOUS/CALM/NEUTRAL/UNKNOWN)
+- sentiment_score DECIMAL(6,3) NULL
+- confidence DECIMAL(6,3) NULL
+- keywords TEXT NULL (JSON array)
+- extra_metrics TEXT NULL (JSON)
+- error_message VARCHAR(255) NULL
+- analyzed_at DATETIME NULL
+- created_at DATETIME
+
+9.9 emotion_report
+- id BIGINT PK
+- user_id BIGINT FK(users.id)
+- report_type VARCHAR(16) ('DAILY','WEEKLY','KEYWORD')
+- report_date DATE NULL
+- period_start DATE NULL
+- period_end DATE NULL
+- keyword VARCHAR(64) NULL
+- inputs_snapshot TEXT NULL (JSON)
+- report_content TEXT
+- created_at DATETIME
+
+9.10 public_emotion_stats (daily aggregates)
+- id BIGINT PK
+- date DATE
+- emotion_tag_id INT
+- count INT
+- k_anonymity INT
+- created_at DATETIME
+- updated_at DATETIME
+
+9.11 emotion_agg_bucket (hour/day cache)
+- id BIGINT PK
+- bucket_type VARCHAR(8) ('HOUR','DAY')
+- bucket_start DATETIME
+- emotion_label VARCHAR(32)
+- count INT
+- updated_at DATETIME
+Unique: (bucket_type, bucket_start, emotion_label)
+
+9.12 ai_call_logs (audit; no text)
+- id BIGINT PK
+- user_id BIGINT NULL
+- diary_id BIGINT NULL
+- scene VARCHAR(32)
+- provider VARCHAR(32)
+- request_length INT
+- status VARCHAR(16)
+- http_code INT NULL
+- error_message VARCHAR(255) NULL
+- latency_ms INT
+- created_at DATETIME
+
+10. NON-FUNCTIONAL REQUIREMENTS
+-------------------------------
+Performance:
+- key pages <= 5s on campus network
+- demo concurrency 20–30 users
+- public feed <= 300ms (cached buckets)
+
+Usability:
+- new user completes first log in 5 minutes
+- consistent healing UI style; accessibility
+
+Reliability:
+- stable during demo; backups
+- offline cache + resync (simplify if needed)
+
+Security & Privacy:
+- JWT auth, role-based permissions
+- prevent SQLi/XSS
+- secrets never in repo (env vars)
+- public endpoints only aggregates; never expose diary text
+- k-anonymity threshold for public display
+
+11. ACCEPTANCE CRITERIA (MVP)
+-----------------------------
+- Register/login works (JWT).
+- Diary CRUD works.
+- Sprite quick logging works.
+- AI analysis stores results; retry works.
+- Dashboard trend chart + heatmap works.
+- Daily report generation works and is stored.
+- Public feed returns anonymized aggregates (opt-in + k-anonymity).
+- Basic tests: AI wrapper + aggregation logic.
+
+12. TESTING PLAN
+----------------
+Unit:
+- AI wrapper parsing + retry behavior
+- aggregation bucket correctness
+Integration:
+- diary save -> analysis (mock Aliyun)
+- public feed correctness
+Manual:
+- privacy checks (no diary text in public)
+- demo scripts
+
+13. MILESTONES (SUGGESTED)
+--------------------------
+M1: Auth + Diary CRUD + schema
+M2: AI analysis + results + dashboard
+M3: Suggestions + reports + public aggregation
+M4: UI polish (sprite/canvas), bug fixes, demo, docs
+
+14. REPO LAYOUT & CONVENTIONS
+-----------------------------
+Layout:
+ /frontend
+ /backend
+ /docs/EMOTION_PARTICLES_MASTER_SPEC.txt  (this file)
+ /db/migrations
+
+Emotion enum (FE/BE consistent):
+HAPPY, SAD, ANGRY, ANXIOUS, CALM, NEUTRAL, UNKNOWN
+
+Time:
+- store UTC in DB; convert in frontend
+
+API response shape (recommended):
+{ "success": true, "data": ..., "error": null }
+{ "success": false, "data": null, "error": { "code": "...", "message": "..." } }
+
+15. MEETING NOTES (2026-02-02)
+------------------------------
+- Requirements review meeting.
+- Next: assign high-level design tasks; prepare questions for mentor; next meeting TBD.
+- Everyone must complete assigned deliverables.
+
+END OF MASTER SPEC

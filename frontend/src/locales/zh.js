@@ -1,0 +1,120 @@
+export default {
+    common: {
+        appName: '情绪粒子',
+        loading: '加载中...',
+        save: '保存',
+        cancel: '取消',
+        delete: '删除',
+        edit: '编辑',
+        submit: '提交',
+        back: '返回',
+        confirm: '确认',
+        error: '错误',
+        success: '成功'
+    },
+    nav: {
+        dashboard: '仪表盘',
+        diary: '日记',
+        reports: '报告',
+        universe: '情绪宇宙',
+        profile: '个人中心'
+    },
+    auth: {
+        login: '登录',
+        register: '注册',
+        logout: '退出登录',
+        email: '邮箱',
+        password: '密码',
+        confirmPassword: '确认密码',
+        username: '用户名',
+        loginTitle: '欢迎回来',
+        loginSubtitle: '记录你的情绪，了解你自己',
+        registerTitle: '加入情绪粒子',
+        registerSubtitle: '开启你的情绪健康之旅',
+        noAccount: '还没有账号？',
+        hasAccount: '已有账号？',
+        loggingIn: '登录中...',
+        creatingAccount: '创建账号中...',
+        invalidCredentials: '邮箱或密码错误',
+        passwordMismatch: '两次密码不一致'
+    },
+    dashboard: {
+        title: '仪表盘',
+        subtitle: '一览你的情绪旅程',
+        howFeeling: '你现在感觉如何？',
+        trendChart: '情绪趋势（7天）',
+        heatmap: '活动热力图',
+        distribution: '情绪分布',
+        recentEntries: '最近的日记',
+        viewAll: '查看全部',
+        noEntries: '还没有日记，开始写第一篇吧！'
+    },
+    diary: {
+        title: '我的日记',
+        newEntry: '新建日记',
+        editEntry: '编辑日记',
+        entryTitle: '标题',
+        titlePlaceholder: '给日记起个标题...',
+        content: '内容',
+        contentPlaceholder: '写下你的想法、感受，或者任何事情...',
+        emotionLabel: '你现在感觉如何？',
+        saveAsDraft: '保存为草稿',
+        saving: '保存中...',
+        saveEntry: '保存日记',
+        deleteConfirm: '确定要删除这篇日记吗？',
+        untitled: '无标题',
+        draft: '草稿',
+        emptyState: '日记本是空的',
+        emptyHint: '开始记录，追踪你的情绪旅程'
+    },
+    emotions: {
+        happy: '开心',
+        sad: '难过',
+        angry: '生气',
+        anxious: '焦虑',
+        calm: '平静',
+        neutral: '平淡',
+        unknown: '未知'
+    },
+    analysis: {
+        title: 'AI 分析',
+        detectedEmotion: '检测到的情绪',
+        confidence: '置信度',
+        keywords: '关键词',
+        suggestions: '给你的建议',
+        helpful: '有帮助',
+        notHelpful: '没帮助',
+        feedbackThanks: '感谢你的反馈！'
+    },
+    reports: {
+        title: '报告',
+        subtitle: 'AI 生成的情绪洞察',
+        generateDaily: '生成日报',
+        generateWeekly: '生成周报',
+        generating: '生成中...',
+        noReports: '还没有报告，生成第一份吧！'
+    },
+    universe: {
+        title: '情绪宇宙',
+        subtitle: '来自社区的匿名情绪共鸣',
+        treehole: '树洞',
+        treeholeDesc: '匿名分享你的心声',
+        postPlaceholder: '想说什么？（匿名）',
+        post: '发布',
+        justNow: '刚刚',
+        minutesAgo: '{n}分钟前',
+        hoursAgo: '{n}小时前',
+        daysAgo: '{n}天前'
+    },
+    profile: {
+        title: '个人中心',
+        editProfile: '编辑资料',
+        nickname: '昵称',
+        nicknamePlaceholder: '显示名称',
+        bio: '简介',
+        bioPlaceholder: '介绍一下你自己',
+        saveChanges: '保存修改',
+        account: '账号',
+        language: '语言'
+    }
+}

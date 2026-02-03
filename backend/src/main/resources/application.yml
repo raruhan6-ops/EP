@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: emotion-particles
+  
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:emotion_particles}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ep.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  port: 8080
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-here-must-be-at-least-32-chars}
+  access-expiry: ${JWT_ACCESS_EXPIRY:900000}    # 15 minutes in ms
+  refresh-expiry: ${JWT_REFRESH_EXPIRY:604800000}  # 7 days in ms
+
+# Aliyun AI Configuration
+aliyun:
+  access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+  access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+  region: ${ALIYUN_REGION:cn-shanghai}
+  nlp-endpoint: ${ALIYUN_ENDPOINT:https://alinlp.cn-shanghai.aliyuncs.com}
+
+# CORS
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:3000

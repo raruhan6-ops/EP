@@ -1,0 +1,120 @@
+export default {
+    common: {
+        appName: 'Emotion Particles',
+        loading: 'Loading...',
+        save: 'Save',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        edit: 'Edit',
+        submit: 'Submit',
+        back: 'Back',
+        confirm: 'Confirm',
+        error: 'Error',
+        success: 'Success'
+    },
+    nav: {
+        dashboard: 'Dashboard',
+        diary: 'Diary',
+        reports: 'Reports',
+        universe: 'Universe',
+        profile: 'Profile'
+    },
+    auth: {
+        login: 'Login',
+        register: 'Register',
+        logout: 'Logout',
+        email: 'Email',
+        password: 'Password',
+        confirmPassword: 'Confirm Password',
+        username: 'Username',
+        loginTitle: 'Welcome Back',
+        loginSubtitle: 'Record your emotions, understand yourself',
+        registerTitle: 'Join Emotion Particles',
+        registerSubtitle: 'Start your emotional wellness journey',
+        noAccount: "Don't have an account?",
+        hasAccount: 'Already have an account?',
+        loggingIn: 'Logging in...',
+        creatingAccount: 'Creating account...',
+        invalidCredentials: 'Invalid email or password',
+        passwordMismatch: 'Passwords do not match'
+    },
+    dashboard: {
+        title: 'Dashboard',
+        subtitle: 'Your emotional journey at a glance',
+        howFeeling: 'How are you feeling?',
+        trendChart: 'Emotion Trend (7 days)',
+        heatmap: 'Activity Heatmap',
+        distribution: 'Emotion Distribution',
+        recentEntries: 'Recent Diary Entries',
+        viewAll: 'View all entries',
+        noEntries: 'No entries yet. Start your first diary!'
+    },
+    diary: {
+        title: 'My Diary',
+        newEntry: 'New Entry',
+        editEntry: 'Edit Entry',
+        entryTitle: 'Title',
+        titlePlaceholder: 'Give your entry a title...',
+        content: 'Your thoughts',
+        contentPlaceholder: 'Write about your day, feelings, or anything on your mind...',
+        emotionLabel: 'How are you feeling?',
+        saveAsDraft: 'Save as draft',
+        saving: 'Saving...',
+        saveEntry: 'Save Entry',
+        deleteConfirm: 'Are you sure you want to delete this entry?',
+        untitled: 'Untitled',
+        draft: 'Draft',
+        emptyState: 'Your diary is empty',
+        emptyHint: 'Start writing to track your emotional journey'
+    },
+    emotions: {
+        happy: 'Happy',
+        sad: 'Sad',
+        angry: 'Angry',
+        anxious: 'Anxious',
+        calm: 'Calm',
+        neutral: 'Neutral',
+        unknown: 'Unknown'
+    },
+    analysis: {
+        title: 'AI Analysis',
+        detectedEmotion: 'Detected Emotion',
+        confidence: 'Confidence',
+        keywords: 'Keywords',
+        suggestions: 'Suggestions for You',
+        helpful: 'Helpful',
+        notHelpful: 'Not helpful',
+        feedbackThanks: 'Thanks for your feedback!'
+    },
+    reports: {
+        title: 'Reports',
+        subtitle: 'AI-generated insights about your emotional journey',
+        generateDaily: 'Generate Daily Report',
+        generateWeekly: 'Generate Weekly Report',
+        generating: 'Generating...',
+        noReports: 'No reports yet. Generate your first report!'
+    },
+    universe: {
+        title: 'Emotion Universe',
+        subtitle: 'Anonymous emotional resonance from the community',
+        treehole: 'Treehole',
+        treeholeDesc: 'Share your thoughts anonymously',
+        postPlaceholder: "What's on your mind? (Anonymous)",
+        post: 'Post',
+        justNow: 'Just now',
+        minutesAgo: '{n}m ago',
+        hoursAgo: '{n}h ago',
+        daysAgo: '{n}d ago'
+    },
+    profile: {
+        title: 'Profile',
+        editProfile: 'Edit Profile',
+        nickname: 'Nickname',
+        nicknamePlaceholder: 'Display name',
+        bio: 'Bio',
+        bioPlaceholder: 'Tell us about yourself',
+        saveChanges: 'Save Changes',
+        account: 'Account',
+        language: 'Language'
+    }
+}
