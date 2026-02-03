@@ -18,4 +18,45 @@ public class TreeholeInteraction {
 
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createdAt;
+
+    // Manual Getters/Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getTreeholeId() {
+        return treeholeId;
+    }
+
+    public void setTreeholeId(Long treeholeId) {
+        this.treeholeId = treeholeId;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public String getInteractionType() {
+        return interactionType;
+    }
+
+    public void setInteractionType(String interactionType) {
+        this.interactionType = interactionType;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
 }

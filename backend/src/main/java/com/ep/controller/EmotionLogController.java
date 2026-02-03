@@ -1,7 +1,9 @@
 package com.ep.controller;
 
 import com.ep.dto.ApiResponse;
-import com.ep.dto.DiaryDto.*;
+import com.ep.dto.DiaryDto.Response;
+import com.ep.dto.DiaryDto.CreateRequest;
+import com.ep.dto.DiaryDto.UpdateRequest;
 import com.ep.entity.Diary;
 import com.ep.entity.User;
 import com.ep.repository.DiaryMapper;
@@ -55,5 +57,21 @@ public class EmotionLogController {
     public static class QuickLogRequest {
         private String emotion; // HAPPY, SAD, etc.
         private Integer moodLevel; // 1-5
+
+        public String getEmotion() {
+            return emotion;
+        }
+
+        public void setEmotion(String emotion) {
+            this.emotion = emotion;
+        }
+
+        public Integer getMoodLevel() {
+            return moodLevel;
+        }
+
+        public void setMoodLevel(Integer moodLevel) {
+            this.moodLevel = moodLevel;
+        }
     }
 }
