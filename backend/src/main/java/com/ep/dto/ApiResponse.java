@@ -1,12 +1,10 @@
 package com.ep.dto;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ApiResponse<T> {
@@ -15,17 +13,17 @@ public class ApiResponse<T> {
     private ApiError error;
 
     public static <T> ApiResponse<T> success(T data) {
-        return ApiResponse.<T>builder()
-                .success(true)
-                .data(data)
-                .build();
+        ApiResponse<T> response = new ApiResponse<>();
+        response.setSuccess(true);
+        response.setData(data);
+        return response;
     }
 
     public static <T> ApiResponse<T> error(String code, String message) {
-        return ApiResponse.<T>builder()
-                .success(false)
-                .error(new ApiError(code, message))
-                .build();
+        ApiResponse<T> response = new ApiResponse<>();
+        response.setSuccess(false);
+        response.setError(new ApiError(code, message));
+        return response;
     }
 
     @Data

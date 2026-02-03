@@ -235,7 +235,8 @@ public class AliyunSentimentClient {
     /**
      * Analysis result record
      */
-    @Data
+    @lombok.Getter
+    @lombok.AllArgsConstructor
     public static class AnalysisResult {
         private final String emotionLabel; // HAPPY|SAD|ANGRY|ANXIOUS|CALM|NEUTRAL|UNKNOWN
         private final BigDecimal sentimentScore; // -1.0 to 1.0

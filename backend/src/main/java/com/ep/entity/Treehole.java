@@ -16,7 +16,8 @@ public class Treehole {
     private String content;
     private String emotionLabel;
     private Integer likeCount;
-    private Integer isVisible;
+    @TableField("is_visible")
+    private Integer visible;
 
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createdAt;

@@ -1,0 +1,651 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.ep:emotion-particles >----------------------
+[INFO] Building Emotion Particles 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ emotion-particles ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ emotion-particles ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 46 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[47,17] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[48,17] cannot find symbol
+  symbol:   method setContent(java.lang.String)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[49,17] cannot find symbol
+  symbol:   method setEmotionLabel(emotionLab[...]TRAL")
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[50,17] cannot find symbol
+  symbol:   method setLikeCount(int)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[51,17] cannot find symbol
+  symbol:   method setVisible(int)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[52,17] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[57,17] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[67,41] cannot find symbol
+  symbol:   method getVisible()
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[79,20] cannot find symbol
+  symbol:   method setTreeholeId(java.lang.Long)
+  location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[80,20] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[81,20] cannot find symbol
+  symbol:   method setInteractionType(java.lang.String)
+  location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[82,20] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[86,39] cannot find symbol
+  symbol:   method getLikeCount()
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[89,44] cannot find symbol
+  symbol:   method getLikeCount()
+  location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[98,29] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable p of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[107,29] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable p of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[17,17] cannot find symbol
+  symbol:   method setSuccess(boolean)
+  location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[18,17] cannot find symbol
+  symbol:   method setData(T)
+  location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[24,17] cannot find symbol
+  symbol:   method setSuccess(boolean)
+  location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[25,27] constructor ApiError in class com.ep.dto.ApiResponse.ApiError cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[58,17] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[66,9] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[73,13] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[121,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[124,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[127,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[130,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[133,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[136,16] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[172,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,score != n[...].ZERO,confidence[...]0.5"),java.util.List<java.lang.Object>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[179,13] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[247,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.Object>
+  reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[46,13] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[56,13] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[62,15] cannot find symbol
+  symbol:   method setDiaryId(java.lang.Long)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[63,15] cannot find symbol
+  symbol:   method setProvider(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[64,15] cannot find symbol
+  symbol:   method setProviderVersion(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[65,15] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[66,15] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[75,68] cannot find symbol
+  symbol:   method getContent()
+  location: variable diary of type com.ep.entity.Diary
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[78,19] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[79,44] cannot find symbol
+  symbol:   method getEmotionLabel()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[80,46] cannot find symbol
+  symbol:   method getSentimentScore()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[81,42] cannot find symbol
+  symbol:   method getConfidence()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[83,25] cannot find symbol
+  symbol:   method getKeywords()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[83,60] cannot find symbol
+  symbol:   method getKeywords()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[84,76] cannot find symbol
+  symbol:   method getKeywords()
+  location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[87,19] cannot find symbol
+  symbol:   method setAnalyzedAt(java.time.LocalDateTime)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[91,13] cannot find symbol
+  symbol:   variable log
+  location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[92,19] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[93,19] cannot find symbol
+  symbol:   method setErrorMessage(java.lang.String)
+  location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[104,41] cannot find symbol
+  symbol:   method getContent()
+  location: variable diary of type com.ep.entity.Diary
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[129,12] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[130,12] cannot find symbol
+  symbol:   method setDiaryId(java.lang.Long)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[131,12] cannot find symbol
+  symbol:   method setProvider(java.lang.String)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[132,12] cannot find symbol
+  symbol:   method setAction(java.lang.String)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[133,12] cannot find symbol
+  symbol:   method setInputLength(int)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[134,12] cannot find symbol
+  symbol:   method setLatencyMs(int)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[135,12] cannot find symbol
+  symbol:   method setStatus(java.lang.String)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[136,12] cannot find symbol
+  symbol:   method setErrorCode(java.lang.String)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[137,12] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/TreeholeController.java:[50,41] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/TreeholeController.java:[60,41] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[47,95] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[70,57] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[75,18] cannot find symbol
+  symbol:   method getId()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[76,28] cannot find symbol
+  symbol:   method getEmotionLabel()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[77,30] cannot find symbol
+  symbol:   method getSuggestionType()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[78,23] cannot find symbol
+  symbol:   method getContent()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[79,24] cannot find symbol
+  symbol:   method getFeedback()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,10] cannot find symbol
+  symbol:   method setCreatedAt(s.getCreat[...] null)
+  location: variable r of type com.ep.controller.SuggestionController.SuggestionResponse
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,25] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,52] cannot find symbol
+  symbol:   method getCreatedAt()
+  location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[86,66] cannot find symbol
+  symbol:   method getEmotionLabel()
+  location: variable analysis of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[97,43] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[98,43] cannot find symbol
+  symbol:   method setDiaryId(java.lang.Long)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[99,66] cannot find symbol
+  symbol:   method getId()
+  location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[100,43] cannot find symbol
+  symbol:   method setEmotionLabel(java.lang.String)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[101,70] cannot find symbol
+  symbol:   method getSuggestionType()
+  location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[102,63] cannot find symbol
+  symbol:   method getContentEn()
+  location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[103,43] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[113,43] cannot find symbol
+  symbol:   method setUserId(java.lang.Long)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[114,43] cannot find symbol
+  symbol:   method setDiaryId(java.lang.Long)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[115,43] cannot find symbol
+  symbol:   method setEmotionLabel(java.lang.String)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[116,43] cannot find symbol
+  symbol:   method setSuggestionType(java.lang.String)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[117,43] cannot find symbol
+  symbol:   method setContent(java.lang.String)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[118,43] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[140,54] cannot find symbol
+  symbol:   method getUserId()
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[144,27] cannot find symbol
+  symbol:   method setFeedback(int)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[145,27] cannot find symbol
+  symbol:   method setFeedbackAt(java.time.LocalDateTime)
+  location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/security/JwtAuthenticationFilter.java:[40,41] cannot find symbol
+  symbol:   method getStatus()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/security/JwtAuthenticationFilter.java:[41,39] cannot find symbol
+  symbol:   method getRole()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[30,70] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[42,71] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[54,72] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[66,74] cannot find symbol
+  symbol:   method getId()
+  location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[76,27] cannot find symbol
+  symbol:   method getId()
+  location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[77,35] cannot find symbol
+  symbol:   method getReportType()
+  location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[78,36] cannot find symbol
+  symbol:   method getPeriodStart()
+  location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[78,70] cannot find symbol
+  symbol:   method getPeriodStart()
+  location: variable report of type com.ep.entity.EmotionReport
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.095 s
+[INFO] Finished at: 2026-02-04T00:40:04+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project emotion-particles: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[47,17] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[48,17] cannot find symbol
+[ERROR]   symbol:   method setContent(java.lang.String)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[49,17] cannot find symbol
+[ERROR]   symbol:   method setEmotionLabel(emotionLab[...]TRAL")
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[50,17] cannot find symbol
+[ERROR]   symbol:   method setLikeCount(int)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[51,17] cannot find symbol
+[ERROR]   symbol:   method setVisible(int)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[52,17] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[57,17] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[67,41] cannot find symbol
+[ERROR]   symbol:   method getVisible()
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[79,20] cannot find symbol
+[ERROR]   symbol:   method setTreeholeId(java.lang.Long)
+[ERROR]   location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[80,20] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[81,20] cannot find symbol
+[ERROR]   symbol:   method setInteractionType(java.lang.String)
+[ERROR]   location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[82,20] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable interaction of type com.ep.entity.TreeholeInteraction
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[86,39] cannot find symbol
+[ERROR]   symbol:   method getLikeCount()
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[89,44] cannot find symbol
+[ERROR]   symbol:   method getLikeCount()
+[ERROR]   location: variable treehole of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[98,29] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable p of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/TreeholeService.java:[107,29] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable p of type com.ep.entity.Treehole
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[17,17] cannot find symbol
+[ERROR]   symbol:   method setSuccess(boolean)
+[ERROR]   location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[18,17] cannot find symbol
+[ERROR]   symbol:   method setData(T)
+[ERROR]   location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[24,17] cannot find symbol
+[ERROR]   symbol:   method setSuccess(boolean)
+[ERROR]   location: variable response of type com.ep.dto.ApiResponse<T>
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/dto/ApiResponse.java:[25,27] constructor ApiError in class com.ep.dto.ApiResponse.ApiError cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[58,17] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[66,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[73,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[121,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[124,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[127,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[130,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[133,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[136,16] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.String>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[172,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,score != n[...].ZERO,confidence[...]0.5"),java.util.List<java.lang.Object>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[179,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.integration.AliyunSentimentClient
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/integration/AliyunSentimentClient.java:[247,20] constructor AnalysisResult in class com.ep.integration.AliyunSentimentClient.AnalysisResult cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.math.BigDecimal,java.math.BigDecimal,java.util.List<java.lang.Object>
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[46,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[56,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[62,15] cannot find symbol
+[ERROR]   symbol:   method setDiaryId(java.lang.Long)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[63,15] cannot find symbol
+[ERROR]   symbol:   method setProvider(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[64,15] cannot find symbol
+[ERROR]   symbol:   method setProviderVersion(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[65,15] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[66,15] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[75,68] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable diary of type com.ep.entity.Diary
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[78,19] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[79,44] cannot find symbol
+[ERROR]   symbol:   method getEmotionLabel()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[80,46] cannot find symbol
+[ERROR]   symbol:   method getSentimentScore()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[81,42] cannot find symbol
+[ERROR]   symbol:   method getConfidence()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[83,25] cannot find symbol
+[ERROR]   symbol:   method getKeywords()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[83,60] cannot find symbol
+[ERROR]   symbol:   method getKeywords()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[84,76] cannot find symbol
+[ERROR]   symbol:   method getKeywords()
+[ERROR]   location: variable analysis of type com.ep.integration.AliyunSentimentClient.AnalysisResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[87,19] cannot find symbol
+[ERROR]   symbol:   method setAnalyzedAt(java.time.LocalDateTime)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[91,13] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.ep.service.EmotionAnalysisService
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[92,19] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[93,19] cannot find symbol
+[ERROR]   symbol:   method setErrorMessage(java.lang.String)
+[ERROR]   location: variable result of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[104,41] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable diary of type com.ep.entity.Diary
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[129,12] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[130,12] cannot find symbol
+[ERROR]   symbol:   method setDiaryId(java.lang.Long)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[131,12] cannot find symbol
+[ERROR]   symbol:   method setProvider(java.lang.String)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[132,12] cannot find symbol
+[ERROR]   symbol:   method setAction(java.lang.String)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[133,12] cannot find symbol
+[ERROR]   symbol:   method setInputLength(int)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[134,12] cannot find symbol
+[ERROR]   symbol:   method setLatencyMs(int)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[135,12] cannot find symbol
+[ERROR]   symbol:   method setStatus(java.lang.String)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[136,12] cannot find symbol
+[ERROR]   symbol:   method setErrorCode(java.lang.String)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/EmotionAnalysisService.java:[137,12] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable log of type com.ep.entity.AiCallLog
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/TreeholeController.java:[50,41] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/TreeholeController.java:[60,41] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[47,95] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[70,57] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[75,18] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[76,28] cannot find symbol
+[ERROR]   symbol:   method getEmotionLabel()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[77,30] cannot find symbol
+[ERROR]   symbol:   method getSuggestionType()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[78,23] cannot find symbol
+[ERROR]   symbol:   method getContent()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[79,24] cannot find symbol
+[ERROR]   symbol:   method getFeedback()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,10] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(s.getCreat[...] null)
+[ERROR]   location: variable r of type com.ep.controller.SuggestionController.SuggestionResponse
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,25] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/SuggestionController.java:[80,52] cannot find symbol
+[ERROR]   symbol:   method getCreatedAt()
+[ERROR]   location: variable s of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[86,66] cannot find symbol
+[ERROR]   symbol:   method getEmotionLabel()
+[ERROR]   location: variable analysis of type com.ep.entity.DiaryEmotionResult
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[97,43] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[98,43] cannot find symbol
+[ERROR]   symbol:   method setDiaryId(java.lang.Long)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[99,66] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[100,43] cannot find symbol
+[ERROR]   symbol:   method setEmotionLabel(java.lang.String)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[101,70] cannot find symbol
+[ERROR]   symbol:   method getSuggestionType()
+[ERROR]   location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[102,63] cannot find symbol
+[ERROR]   symbol:   method getContentEn()
+[ERROR]   location: variable template of type com.ep.entity.SuggestionTemplate
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[103,43] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[113,43] cannot find symbol
+[ERROR]   symbol:   method setUserId(java.lang.Long)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[114,43] cannot find symbol
+[ERROR]   symbol:   method setDiaryId(java.lang.Long)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[115,43] cannot find symbol
+[ERROR]   symbol:   method setEmotionLabel(java.lang.String)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[116,43] cannot find symbol
+[ERROR]   symbol:   method setSuggestionType(java.lang.String)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[117,43] cannot find symbol
+[ERROR]   symbol:   method setContent(java.lang.String)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[118,43] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[140,54] cannot find symbol
+[ERROR]   symbol:   method getUserId()
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[144,27] cannot find symbol
+[ERROR]   symbol:   method setFeedback(int)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/service/SuggestionService.java:[145,27] cannot find symbol
+[ERROR]   symbol:   method setFeedbackAt(java.time.LocalDateTime)
+[ERROR]   location: variable suggestion of type com.ep.entity.UserSuggestion
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/security/JwtAuthenticationFilter.java:[40,41] cannot find symbol
+[ERROR]   symbol:   method getStatus()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/security/JwtAuthenticationFilter.java:[41,39] cannot find symbol
+[ERROR]   symbol:   method getRole()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[30,70] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[42,71] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[54,72] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[66,74] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable user of type com.ep.entity.User
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[76,27] cannot find symbol
+[ERROR]   symbol:   method getId()
+[ERROR]   location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[77,35] cannot find symbol
+[ERROR]   symbol:   method getReportType()
+[ERROR]   location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[78,36] cannot find symbol
+[ERROR]   symbol:   method getPeriodStart()
+[ERROR]   location: variable report of type com.ep.entity.EmotionReport
+[ERROR] /C:/Users/Ruhan/Desktop/EP/backend/src/main/java/com/ep/controller/ReportController.java:[78,70] cannot find symbol
+[ERROR]   symbol:   method getPeriodStart()
+[ERROR]   location: variable report of type com.ep.entity.EmotionReport
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

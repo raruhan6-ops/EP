@@ -48,13 +48,13 @@ public class TreeholeService {
         treehole.setContent(content.trim());
         treehole.setEmotionLabel(emotionLabel != null ? emotionLabel : "NEUTRAL");
         treehole.setLikeCount(0);
-        treehole.setIsVisible(1);
+        treehole.setVisible(1);
         treehole.setCreatedAt(LocalDateTime.now());
 
         treeholeMapper.insert(treehole);
 
         // Clear userId for privacy in response
-        treehole.setUserId(null);
+        treehole.setUserId((Long) null);
 
         return ApiResponse.success(treehole);
     }
@@ -64,7 +64,7 @@ public class TreeholeService {
      */
     public ApiResponse<Integer> like(Long userId, Long treeholeId) {
         Treehole treehole = treeholeMapper.selectById(treeholeId);
-        if (treehole == null || treehole.getIsVisible() == 0) {
+        if (treehole == null || treehole.getVisible() == 0) {
             return ApiResponse.error("TREEHOLE_004", "Post not found");
         }
 
@@ -95,7 +95,7 @@ public class TreeholeService {
     public List<Treehole> getRecent(int limit) {
         List<Treehole> posts = treeholeMapper.findRecent(limit);
         // Remove userId for privacy
-        posts.forEach(p -> p.setUserId(null));
+        posts.forEach(p -> p.setUserId((Long) null));
         return posts;
     }
 
@@ -104,7 +104,7 @@ public class TreeholeService {
      */
     public List<Treehole> getHot(int limit) {
         List<Treehole> posts = treeholeMapper.findHot(limit);
-        posts.forEach(p -> p.setUserId(null));
+        posts.forEach(p -> p.setUserId((Long) null));
         return posts;
     }
 }
