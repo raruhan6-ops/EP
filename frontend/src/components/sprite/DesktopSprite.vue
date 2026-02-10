@@ -30,11 +30,15 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useEmotionStore, EMOTIONS } from '../../stores/emotion'
+import { offlineSync } from '../../utils/offline-sync'
 
 const emotionStore = useEmotionStore()
 
 const canvasRef = ref(null)
-const position = ref({ x: window.innerWidth - 150, y: window.innerHeight - 200 })
+// Initialize position from offline storage or default
+const savedPos = offlineSync.getSpritePosition()
+const position = ref(savedPos || { x: window.innerWidth - 150, y: window.innerHeight - 200 })
+
 const showMoodPicker = ref(false)
 const showBubble = ref(false)
 const bubbleText = ref('')
@@ -257,14 +261,19 @@ function startDrag(e) {
 
 function onDrag(e) {
   if (!isDragging) return
-  position.value.x = e.clientX - dragOffset.x
-  position.value.y = e.clientY - dragOffset.y
+  const newX = e.clientX - dragOffset.x
+  const newY = e.clientY - dragOffset.y
+  position.value.x = newX
+  position.value.y = newY
 }
 
 function stopDrag() {
   isDragging = false
   document.removeEventListener('mousemove', onDrag)
   document.removeEventListener('mouseup', stopDrag)
+  
+  // Save position
+  offlineSync.saveSpritePosition(position.value.x, position.value.y)
   
   // Show mood picker on click release
   if (!showMoodPicker.value) {
@@ -278,9 +287,12 @@ async function selectMood(emotion) {
   showMoodPicker.value = false
   spriteState.value.emotion = emotion
   
-  // Log the mood
-  await emotionStore.logQuickMood(emotion)
+  // Use offline sync logic
+  const isOnline = await offlineSync.logMood(emotion, 1) // default level 1
   
+  // Update store state regardless
+  emotionStore.setMood(emotion, 1)
+
   // Show thought bubble
   const messages = {
     HAPPY: 'Feeling great! 🎉',
@@ -290,7 +302,10 @@ async function selectMood(emotion) {
     CALM: 'Peace and balance ✨',
     NEUTRAL: 'Just being me.'
   }
-  bubbleText.value = messages[emotion] || ''
+  
+  const offlineUnsyncMsg = !isOnline ? ' (Saved offline)' : ''
+  bubbleText.value = (messages[emotion] || '') + offlineUnsyncMsg
+  
   showBubble.value = true
   setTimeout(() => { showBubble.value = false }, 3000)
 }
@@ -300,6 +315,11 @@ watch(() => emotionStore.currentMood, (newMood) => {
   if (newMood) {
     spriteState.value.emotion = newMood
   }
+})
+
+// Auto-sync listener (also in offline-sync.js, but good to have explicit handling if needed)
+window.addEventListener('online', () => {
+    // Maybe show a toast
 })
 
 onMounted(() => {

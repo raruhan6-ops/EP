@@ -46,6 +46,12 @@ A modern mood tracking and emotional wellness Progressive Web Application (PWA) 
 - **Daily/Weekly Reports** — Intelligent summaries of your emotional patterns
 - **Keyword Extraction** — Identify recurring themes in your entries
 
+### ⚡ Offline & PWA (New in v1.0)
+- **Offline Mode** — Continue using the app without internet; syncs automatically when online
+- **Local Drafts** — Diary entries are saved locally while typing
+- **Installable** — Add to Home Screen on mobile or desktop for a native app experience
+- **Sprite Persistence** — Sprite position and state preserved offline
+
 ---
 
 ## 🏗️ Architecture
@@ -59,6 +65,7 @@ A modern mood tracking and emotional wellness Progressive Web Application (PWA) 
 │  │  │ Sprite  │  │  Diary  │  │Dashboard│  │Universe │    │    │
 │  │  │ Canvas  │  │  Views  │  │ Charts  │  │ Treehole│    │    │
 │  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘    │    │
+│  │    [Offline Storage: IndexedDB / LocalStorage]             │    │
 │  └─────────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────────┘
                               │ HTTP/REST
@@ -215,6 +222,12 @@ npm install
 npm run dev
 ```
 
+> **Note:** To test PWA offline capabilities fully, build the app and preview it:
+> ```bash
+> npm run build
+> npm run preview
+> ```
+
 ✅ Frontend will start at **http://localhost:5173**
 
 ### 5️⃣ Access the Application
@@ -327,6 +340,7 @@ java -jar target/emotion-particles-1.0.0.jar
 | Vite | 7.x | Build tool & dev server |
 | Pinia | 3.x | State management |
 | Vue Router | 4.x | Client-side routing |
+| Vite PWA | 0.x | PWA & Service Worker |
 | ECharts | 6.x | Data visualization |
 | Axios | 1.x | HTTP client |
 | Vue I18n | 9.x | Internationalization |

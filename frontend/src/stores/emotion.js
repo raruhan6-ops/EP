@@ -14,6 +14,7 @@ export const EMOTIONS = {
 
 export const useEmotionStore = defineStore('emotion', () => {
     const quickLogs = ref([])
+    const currentMood = ref(null)
     const loading = ref(false)
 
     function getEmotionInfo(label) {
@@ -28,10 +29,21 @@ export const useEmotionStore = defineStore('emotion', () => {
         return getEmotionInfo(label).emoji
     }
 
+    function setMood(emotion, level = 1) {
+        currentMood.value = emotion
+    }
+
+    // This action can be used by other components to log mood directly
     async function logQuickMood(emotionLabel, moodLevel = 3) {
         loading.value = true
         try {
-            // API call would go here
+            // Using axios directly or a request utility
+            // Assuming we use the request utility implicitly or import it
+            // For now, let's keep it compatible with component usage
+            // But ideally we should use the API client
+
+            // Note: The DesktopSprite uses offlineSync which handles the API call
+            // So we just update local state here
             const log = {
                 id: Date.now(),
                 emotionLabel,
@@ -39,6 +51,7 @@ export const useEmotionStore = defineStore('emotion', () => {
                 createdAt: new Date().toISOString()
             }
             quickLogs.value.unshift(log)
+            currentMood.value = emotionLabel
             return { success: true, data: log }
         } finally {
             loading.value = false
@@ -47,10 +60,12 @@ export const useEmotionStore = defineStore('emotion', () => {
 
     return {
         quickLogs,
+        currentMood,
         loading,
         getEmotionInfo,
         getEmotionColor,
         getEmotionEmoji,
+        setMood,
         logQuickMood,
         EMOTIONS
     }

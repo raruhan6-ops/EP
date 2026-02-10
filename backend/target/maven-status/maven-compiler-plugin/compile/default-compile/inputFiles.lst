@@ -20,12 +20,14 @@ C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\service\SuggestionService
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\entity\User.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\repository\TreeholeInteractionMapper.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\dto\DiaryDto.java
+C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\entity\EmotionAggBucket.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\repository\EmotionTagMapper.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\repository\UserMapper.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\controller\ReportController.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\entity\EmotionTag.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\repository\DiaryEmotionResultMapper.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\controller\EmotionLogController.java
+C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\repository\EmotionAggBucketMapper.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\integration\AliyunSentimentClient.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\service\TreeholeService.java
 C:\Users\Ruhan\Desktop\EP\backend\src\main\java\com\ep\entity\PublicEmotionStats.java

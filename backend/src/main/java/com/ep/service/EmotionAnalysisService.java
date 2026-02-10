@@ -29,6 +29,7 @@ public class EmotionAnalysisService {
     private final DiaryMapper diaryMapper;
     private final DiaryEmotionResultMapper resultMapper;
     private final AiCallLogMapper callLogMapper;
+    private final PublicAggregationService aggregationService;
     private final ObjectMapper objectMapper;
 
     private static final String PROVIDER = "ALIYUN";
@@ -99,6 +100,22 @@ public class EmotionAnalysisService {
 
         // Update result
         resultMapper.updateById(result);
+
+        // AI-ANA-001: Trigger async aggregation (fire and forget)
+        if ("SUCCESS".equals(status)) {
+            try {
+                // We use a separate async execution or just call it here if it's fast enough
+                // Since updateAggregate is @Transactional and simple update, we can call it
+                // directly
+                // However, this method analyze() might be called from async context already or
+                // sync.
+                // ideally we should have a separate event publisher, but for MVP direct call is
+                // fine.
+                aggregationService.updateAggregate(result.getEmotionLabel(), 1);
+            } catch (Exception e) {
+                log.error("Failed to update aggregate for diary {}", diaryId, e);
+            }
+        }
 
         // Log the call (no text stored - privacy)
         logAiCall(userId, diaryId, diary.getContent().length(), (int) latency, status, errorCode);

@@ -2,12 +2,9 @@ package com.ep.controller;
 
 import com.ep.dto.ApiResponse;
 import com.ep.dto.DiaryDto.Response;
-import com.ep.dto.DiaryDto.CreateRequest;
-import com.ep.dto.DiaryDto.UpdateRequest;
 import com.ep.entity.Diary;
 import com.ep.entity.User;
 import com.ep.repository.DiaryMapper;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +17,7 @@ import java.time.LocalDateTime;
 public class EmotionLogController {
 
     private final DiaryMapper diaryMapper;
+    private final com.ep.service.PublicAggregationService aggregationService;
 
     /**
      * Quick mood log - simplified emotion entry
@@ -43,6 +41,13 @@ public class EmotionLogController {
 
         diaryMapper.insert(diary);
 
+        // Async aggregation
+        try {
+            aggregationService.updateAggregate(request.getEmotion(), 1);
+        } catch (Exception e) {
+            // Log error but don't fail request
+        }
+
         Response response = new Response();
         response.setId(diary.getId());
         response.setRecordType(1);
@@ -51,6 +56,39 @@ public class EmotionLogController {
         response.setCreatedAt(diary.getCreatedAt());
 
         return ApiResponse.success(response);
+    }
+
+    /**
+     * AI-MOD-002: Batch sync offline logs
+     */
+    @PostMapping("/batch")
+    public ApiResponse<Integer> batchSync(
+            @AuthenticationPrincipal User user,
+            @RequestBody java.util.List<QuickLogRequest> requests) {
+
+        int count = 0;
+        for (QuickLogRequest req : requests) {
+            try {
+                Diary diary = new Diary();
+                diary.setUserId(user.getId());
+                diary.setRecordType(1); // Quick log
+                diary.setEmotionTags(req.getEmotion());
+                diary.setMoodLevel(req.getMoodLevel());
+                diary.setContent("Quick mood: " + req.getEmotion());
+                diary.setIsDraft(0);
+                diary.setIsPublic(0);
+                diary.setCreatedAt(LocalDateTime.now());
+                diary.setUpdatedAt(LocalDateTime.now());
+                diaryMapper.insert(diary);
+
+                aggregationService.updateAggregate(req.getEmotion(), 1);
+                count++;
+            } catch (Exception e) {
+                // Continue with next
+            }
+        }
+
+        return ApiResponse.success(count);
     }
 
     @lombok.Data

@@ -105,10 +105,11 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDiaryStore } from '../stores/diary'
 import { useEmotionStore, EMOTIONS } from '../stores/emotion'
+import { offlineSync } from '../utils/offline-sync'
 
 const { t } = useI18n()
 const diaryStore = useDiaryStore()
@@ -117,6 +118,7 @@ const emotionStore = useEmotionStore()
 const showEditor = ref(false)
 const editingId = ref(null)
 const saving = ref(false)
+const draftRestored = ref(false)
 
 const form = reactive({
   title: '',
@@ -124,6 +126,29 @@ const form = reactive({
   emotionTags: [],
   isDraft: false
 })
+
+// Auto-save draft watcher
+watch(form, (newVal) => {
+  if (!editingId.value && (newVal.title || newVal.content || newVal.emotionTags.length > 0)) {
+     offlineSync.saveDraft(newVal.content, newVal.title, newVal.emotionTags)
+  }
+}, { deep: true })
+
+function loadDraft() {
+  const draft = offlineSync.getDraft()
+  if (draft && !editingId.value) {
+    if (confirm(t('diary.restoreDraft'))) {
+        form.title = draft.title || ''
+        form.content = draft.content || ''
+        form.emotionTags = draft.tags || []
+        form.isDraft = true // Usually drafts are drafts
+        draftRestored.value = true
+        showEditor.value = true
+    } else {
+        offlineSync.clearDraft()
+    }
+  }
+}
 
 function toggleEmotion(emotion) {
   const index = form.emotionTags.indexOf(emotion)
@@ -140,11 +165,14 @@ function resetForm() {
   form.emotionTags = []
   form.isDraft = false
   editingId.value = null
+  draftRestored.value = false
 }
 
 function closeEditor() {
   showEditor.value = false
-  resetForm()
+  // We don't clear draft here because user might have just closed by accident
+  // But if they submitted, we clear (in saveEntry)
+  if (!editingId.value) resetForm() 
 }
 
 function editEntry(diary) {
@@ -171,6 +199,8 @@ async function saveEntry() {
       await diaryStore.updateDiary(editingId.value, data)
     } else {
       await diaryStore.createDiary(data)
+      // Clear local draft only on successful create
+      offlineSync.clearDraft()
     }
     closeEditor()
   } finally {
@@ -219,6 +249,8 @@ function getEmotionEmoji(tag) {
 
 onMounted(() => {
   diaryStore.fetchDiaries()
+  // Check for draft slightly later to avoid conflicts with mount
+  setTimeout(loadDraft, 500)
 })
 </script>
 

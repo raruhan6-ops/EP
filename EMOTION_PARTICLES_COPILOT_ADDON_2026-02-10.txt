@@ -1,0 +1,152 @@
+EMOTION PARTICLES — COPILOT CONTEXT ADD-ON (Design Questions → Decisions Needed)
+Version: add-on v1.0 | Date: 2026-02-10
+Purpose: Commit this file into /docs/ so GitHub Copilot knows the open design decisions, constraints, and
+recommended defaults discussed in the latest group message (questions for the High-Level Design doc).
+
+================================================================================
+A) KEY OPEN QUESTIONS (to be confirmed in meeting)
+--------------------------------------------------------------------------------
+A1) Public “Particle Flow” Data Definition
+- Question: Is the particle flow based on:
+  (1) “My mood + nearby people’s moods” (personalized/neighbor concept), OR
+  (2) Anonymous aggregated moods within the last 24 hours (public statistics)
+- If “nearby people” exists: how is “nearby” defined?
+  - Geography? same school/class? same ‘planet/community’? same time window? random sampling?
+- Time window: last 24h mentioned; confirm if it’s “sliding window” or “bucketed by hour”.
+
+A2) Sensitive Word Filtering Strategy
+- Question: Do Diary and Treehole share one sensitive-word ruleset?
+- Potential decision: two-tier policy
+  - Diary (private): soft filtering (warn/replace/highlight), broader tolerance
+  - Treehole (public): strict filtering + moderation flow (review/approve/delete)
+
+A3) Trend Chart (FUN-401) Counting Rules / Data Fusion
+- Inputs:
+  - mood_record (quick log via desktop sprite)
+  - diary (diary entry; can have multiple emotion tags)
+- Questions:
+  - Do we fuse both sources into the trend chart?
+  - Multi-tag diary counting rule: “event-based” (count once) vs “tag-based” (count per tag)
+- If fused: define dedup rules (same timestamp, same day) and priority (diary overrides quick log?).
+
+A4) Transaction & Rollback / Consistency Model
+- Concern: current error handling focuses on response/logging, but not rollback.
+- Example: publish diary + update aggregates + trigger AI analysis.
+- Decision options:
+  - Strong consistency: single DB transaction for same-DB writes; aggregates computed later
+  - Event-driven eventual consistency: diary write succeeds -> publish event -> async aggregates/AI
+  - Compensation job: retries + reconciliation task to rebuild aggregates
+
+A5) Draft Cloud Sync Logic
+- Question: auto-save draft exists, but is draft stored:
+  - only locally (browser storage), OR
+  - synced to cloud so user can see draft on another device?
+- If cloud: define “draft” fields and conflict resolution (last-write-wins).
+
+A6) PWA Offline Cache Scope
+- Question: what does offline caching include?
+  - All static assets? only core pages (sprite/diary editor)?
+- Offline capability:
+  - Which features work offline?
+  - How to store offline logs/diary and sync later?
+
+A7) Sprite Offline Logging + State Dependency
+- Question: if user only wants to record personal mood (not public universe), can it be done offline?
+- If offline allowed:
+  - store mood locally with timestamp, sync later
+  - sprite UI should NOT depend on cloud to update face/state
+
+A8) Sprite Drag Position Persistence
+- Question: when user drags sprite, should position persist after refresh/reopen?
+- Decision:
+  - Local-only (localStorage) OR
+  - Cloud sync (user_setting) so it follows across devices
+
+================================================================================
+B) RECOMMENDED DEFAULT DECISIONS (safe for MVP unless meeting decides otherwise)
+--------------------------------------------------------------------------------
+B1) Particle Flow uses anonymous aggregates (NO “nearby people”)
+- Implement as aggregated buckets over last 24h:
+  - bucket_type = HOUR
+  - bucket_start = each hour
+  - emotion_label -> count
+- Public endpoint returns only aggregates (no user identifiers, no text).
+- Apply K-anonymity:
+  - For each bucket+emotion, display only if count >= K (suggest K=5 for demo).
+
+B2) Two-tier sensitive word policy
+- Diary: soft mode (warn/highlight; allow save)
+- Treehole: strict mode (block or set status=REVIEW); requires moderation state machine.
+
+B3) Trend Chart uses fused sources with event-based counting (MVP)
+- Default: include both mood_record and diary events.
+- Multi-tag diary counts as ONE event:
+  - choose “dominant” emotion tag (manual primary) OR
+  - pick first tag (simplest) OR
+  - weight split (advanced; not MVP)
+- Provide optional “tag-based distribution” as separate endpoint later.
+
+B4) Event-driven eventual consistency for aggregates/AI
+- Publish diary -> DB transaction commits diary + tags
+- Async worker:
+  - triggers AI analysis
+  - updates diary_emotion_result
+  - updates aggregates (emotion_agg_bucket/public_emotion_stats)
+- Provide reconciliation job (nightly or manual) for demo reliability.
+
+B5) Drafts: Cloud sync OFF (MVP), Local autosave ON
+- Store draft in browser localStorage/IndexedDB.
+- Optional cloud draft table can be added later.
+
+B6) PWA offline caching: core shell only (MVP)
+- Cache static assets + sprite + diary editor route shell.
+- Offline actions allowed:
+  - quick mood logs
+  - draft writing
+- Offline actions NOT allowed (MVP):
+  - publish treehole
+  - fetch public universe
+- Sync queued logs on reconnect.
+
+B7) Sprite drag persistence: local-only (MVP)
+- Store x/y in localStorage
+- Later: sync to user_setting.settings JSON if needed across devices.
+
+================================================================================
+C) ENGINEERING NOTES FOR IMPLEMENTATION (Copilot prompts)
+--------------------------------------------------------------------------------
+C1) Data model additions / confirmations
+- emotion_agg_bucket(bucket_type, bucket_start, emotion_label, count, updated_at) unique per bucket+emotion.
+- public_emotion_stats(date, emotion_tag_id, count, k_anonymity) for daily UI.
+- user_setting.settings JSON can hold:
+  - sprite_position: {x, y}
+  - opt_in_public: boolean
+  - pwa_last_sync_at
+
+C2) API endpoints to implement / adjust
+- Public:
+  - GET /api/public/emotion/buckets?bucket=hour&range=24h|7d
+    returns [{bucketStart, emotionLabel, count}] filtered by K
+- Personal analytics:
+  - GET /api/analytics/emotion/trend?range=7d|30d
+    merges diary + mood_record using event-based counting rule
+- Offline sync:
+  - POST /api/emotion-logs/batch  (optional)
+    accepts a list of offline mood logs with client-generated ids
+
+C3) Error handling & consistency
+- Avoid distributed transactions.
+- Use DB transaction only for “same request writes” (diary + tags).
+- Async jobs:
+  - retry with backoff
+  - set status fields PENDING/SUCCESS/FAILED
+  - log to ai_call_logs without storing diary text.
+
+================================================================================
+D) ACTION ITEMS (to update after meeting)
+--------------------------------------------------------------------------------
+- After meeting, replace “Recommended defaults” with final decisions.
+- Update DB schema + API docs accordingly.
+- Ensure frontend particles consume aggregate bucket JSON.
+
+END OF ADD-ON
